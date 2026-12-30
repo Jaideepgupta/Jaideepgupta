@@ -2,7 +2,7 @@
 
 <img src="./assets/profile-banner.svg" alt="Jaideep Gupta, Tableau Developer and Analytics Engineer. The same thirty data points shown raw, modelled and charted." width="100%" />
 
-<a href="mailto:jaideepg.jg@gmail.com"><img alt="Email" src="./assets/ui/b-email.svg" /></a> <a href="https://linkedin.com/in/guptajaideep"><img alt="LinkedIn" src="./assets/ui/b-linkedin.svg" /></a> <a href="https://public.tableau.com/app/profile/jaideep.gupta7070/vizzes"><img alt="Tableau Public" src="./assets/ui/b-tableau-public.svg" /></a> <a href="https://codebasics.io/portfolio/Jaideep-Gupta"><img alt="Codebasics portfolio" src="./assets/ui/b-codebasics.svg" /></a> <a href="https://www.youtube.com/channel/UCMU9RMjwpglKIhV7HZ0m_5w"><img alt="YouTube" src="./assets/ui/b-youtube.svg" /></a>
+<a href="https://jaideepgupta.github.io/portfolio/"><img alt="Portfolio website" src="./assets/ui/b-portfolio.svg" /></a> <a href="mailto:jaideepg.jg@gmail.com"><img alt="Email" src="./assets/ui/b-email.svg" /></a> <a href="https://linkedin.com/in/guptajaideep"><img alt="LinkedIn" src="./assets/ui/b-linkedin.svg" /></a> <a href="https://public.tableau.com/app/profile/jaideep.gupta7070/vizzes"><img alt="Tableau Public" src="./assets/ui/b-tableau-public.svg" /></a> <a href="https://codebasics.io/portfolio/Jaideep-Gupta"><img alt="Codebasics profile" src="./assets/ui/b-codebasics.svg" /></a> <a href="https://www.youtube.com/channel/UCMU9RMjwpglKIhV7HZ0m_5w"><img alt="YouTube" src="./assets/ui/b-youtube.svg" /></a>
 
 <sub>Noida, India &nbsp;·&nbsp; <a href="#about">About</a> &nbsp;·&nbsp; <a href="#client-work">Client work</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#experience">Experience</a> &nbsp;·&nbsp; <a href="#certificates">Certificates</a> &nbsp;·&nbsp; <a href="#contact">Contact</a></sub>
 
@@ -429,7 +429,7 @@ An interactive walkthrough of ESG capability data for 99 companies: Spearman cor
 </tr>
 </table>
 
-Certificates are from Codebasics. [View them on my portfolio](https://codebasics.io/portfolio/Jaideep-Gupta).
+Certificates are from Codebasics. [View them on Codebasics](https://codebasics.io/portfolio/Jaideep-Gupta).
 
 ## <a id="contact"></a><img alt="Let's connect" src="./assets/ui/h-lets-connect.svg" />
 
@@ -437,6 +437,6 @@ Certificates are from Codebasics. [View them on my portfolio](https://codebasics
 
 Open to Tableau Developer and Analytics Engineer roles.
 
-<a href="mailto:jaideepg.jg@gmail.com"><img alt="Email" src="./assets/ui/b-email.svg" /></a> <a href="https://linkedin.com/in/guptajaideep"><img alt="LinkedIn" src="./assets/ui/b-linkedin.svg" /></a> <a href="https://public.tableau.com/app/profile/jaideep.gupta7070/vizzes"><img alt="Tableau Public" src="./assets/ui/b-tableau-public.svg" /></a> <a href="https://codebasics.io/portfolio/Jaideep-Gupta"><img alt="Codebasics portfolio" src="./assets/ui/b-codebasics.svg" /></a> <a href="https://www.youtube.com/channel/UCMU9RMjwpglKIhV7HZ0m_5w"><img alt="YouTube" src="./assets/ui/b-youtube.svg" /></a>
+<a href="https://jaideepgupta.github.io/portfolio/"><img alt="Portfolio website" src="./assets/ui/b-portfolio.svg" /></a> <a href="mailto:jaideepg.jg@gmail.com"><img alt="Email" src="./assets/ui/b-email.svg" /></a> <a href="https://linkedin.com/in/guptajaideep"><img alt="LinkedIn" src="./assets/ui/b-linkedin.svg" /></a> <a href="https://public.tableau.com/app/profile/jaideep.gupta7070/vizzes"><img alt="Tableau Public" src="./assets/ui/b-tableau-public.svg" /></a> <a href="https://codebasics.io/portfolio/Jaideep-Gupta"><img alt="Codebasics profile" src="./assets/ui/b-codebasics.svg" /></a> <a href="https://www.youtube.com/channel/UCMU9RMjwpglKIhV7HZ0m_5w"><img alt="YouTube" src="./assets/ui/b-youtube.svg" /></a>
 
 </div>

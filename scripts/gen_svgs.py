@@ -131,7 +131,7 @@ def button(text, solid):
 
 SECTIONS = ["About me", "Key skills", "Client work", "My projects", "My experience", "Certificates and education", "Let's connect"]
 CATEGORIES = ["Data engineering", "Tableau", "Power BI", "Python", "More projects", "Currently learning"]
-SOLID = ["Email", "LinkedIn", "Live dashboard", "Live demo", "Live app"]
+SOLID = ["Portfolio", "Email", "LinkedIn", "Live dashboard", "Live demo", "Live app"]
 OUTLINE = ["Tableau Public", "Codebasics", "YouTube", "Code"]
 
 
