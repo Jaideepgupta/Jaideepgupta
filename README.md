@@ -1,12 +1,6 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: light)" srcset="./assets/profile-banner-light.svg" /><img src="./assets/profile-banner.svg" alt="Jaideep Gupta: Tableau Developer moving into Analytics & Data Engineering. Animated pipeline from sources through bronze, silver and gold layers to Tableau and Power BI." width="100%" /></picture>
-
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3500&pause=900&color=3ECF8E&center=true&vCenter=true&width=800&height=30&lines=4%2B+years+in+BI+%7C+11+client+engagements;Now+building+the+pipelines+behind+the+dashboards;ADF+%E2%86%92+Databricks+%E2%86%92+dbt+%E2%86%92+Power+BI+%7C+Kafka+%2B+Airflow" alt="4+ years in BI, 11 client engagements. Now building the pipelines behind the dashboards." />
-</a>
-
-<br>
+<img src="./assets/profile-banner.svg" alt="Jaideep Gupta: Tableau Developer moving into Analytics & Data Engineering. Animated pipeline from sources through bronze, silver and gold layers to Tableau and Power BI." width="100%" />
 
 [![Email](https://img.shields.io/badge/-Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:jaideepg.jg@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/guptajaideep)
@@ -28,9 +22,9 @@
 
 I'm a Tableau Developer with 4+ years building BI for **Healthcare, Real Estate, EdTech, and Enterprise** teams, delivering Tableau and Tableau Next solutions across **11 client engagements** in **6+ industries**. Working on the reporting layer showed me that most problems in a dashboard start upstream, in ingestion, modeling, and data quality. So I've moved into engineering that upstream layer myself.
 
-My recent work is end to end: metadata-driven ingestion with ADF, medallion transforms on Databricks, a dbt Gold layer with tests in CI, Kafka + Structured Streaming with Airflow, and the Power BI / Tableau layer on top. I'm looking for **Tableau Developer** and **Analytics Engineer** roles where I can own the path from raw data to a dashboard number the business trusts.
+My recent work is end to end: metadata-driven ingestion with ADF, medallion transforms on Databricks, a dbt Gold layer with tests in CI, Kafka + Structured Streaming with Airflow, and the Power BI / Tableau layer on top. I also build LLM tooling on governed Tableau data with MCP. I'm looking for **Tableau Developer** and **Analytics Engineer** roles where I can own the path from raw data to a dashboard number the business trusts.
 
-<picture><source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg" /><img src="./assets/stats.svg" alt="4+ years in BI and analytics · 11 client engagements · 6+ industries · 6 Tableau Next POCs" width="100%" /></picture>
+<img src="./assets/stats.svg" alt="4+ years in BI and analytics · 11 client engagements · 6+ industries · 6 Tableau Next POCs" width="100%" />
 
 <br>
 
@@ -44,7 +38,7 @@ My recent work is end to end: metadata-driven ingestion with ADF, medallion tran
 
 #### 🛒 AtliQ Commerce: End-to-End Data Platform (Batch + Real-Time)
 
-<a href="https://github.com/Jaideepgupta/AtliQ-Commerce-End-to-End-Capstone"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/atliq-architecture-light.svg" /><img src="./assets/atliq-architecture.svg" alt="AtliQ Commerce architecture. Batch: Azure SQL to ADF to Bronze on ADLS Gen2, Silver on Databricks, Gold in dbt, Power BI on Fabric. Streaming: Kafka to Structured Streaming bronze, silver and gold, run by Airflow." width="100%" /></picture></a>
+<a href="https://github.com/Jaideepgupta/AtliQ-Commerce-End-to-End-Capstone"><img src="./assets/atliq-architecture.svg" alt="AtliQ Commerce architecture. Batch: Azure SQL to ADF to Bronze on ADLS Gen2, Silver on Databricks, Gold in dbt, Power BI on Fabric. Streaming: Kafka to Structured Streaming bronze, silver and gold, run by Airflow." width="100%" /></a>
 
 <img alt="Azure Data Factory" src="https://img.shields.io/badge/Azure%20Data%20Factory-21262d?style=flat-square&logo=microsoftazure&logoColor=0078D4" />
 <img alt="Databricks" src="https://img.shields.io/badge/Databricks-21262d?style=flat-square&logo=databricks&logoColor=FF3621" />
@@ -62,6 +56,47 @@ My recent work is end to end: metadata-driven ingestion with ADF, medallion tran
 <img alt="dbt models: 13/13 passing" src="https://img.shields.io/badge/dbt%20models-13%2F13%20passing-3ecf8e?style=flat-square&labelColor=21262d" /> <img alt="dbt tests: 18/18 passing" src="https://img.shields.io/badge/dbt%20tests-18%2F18%20passing-3ecf8e?style=flat-square&labelColor=21262d" /> <img alt="idempotency: verified" src="https://img.shields.io/badge/idempotency-verified-3ecf8e?style=flat-square&labelColor=21262d" />
 
 <a href="https://github.com/Jaideepgupta/AtliQ-Commerce-End-to-End-Capstone"><img alt="View Repo" src="https://img.shields.io/badge/View%20Repo-238636?style=for-the-badge&logo=github&logoColor=white" /></a>
+
+</td>
+</tr>
+</table>
+
+### 🧠 AI for Analytics
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+#### 🔌 Tableau MCP Analytics Assistant
+
+<img alt="Python" src="https://img.shields.io/badge/Python-21262d?style=flat-square&logo=python&logoColor=3776AB" />
+<img alt="MCP" src="https://img.shields.io/badge/MCP-21262d?style=flat-square&logo=modelcontextprotocol&logoColor=white" />
+<img alt="Tableau Cloud" src="https://img.shields.io/badge/Tableau%20Cloud-21262d?style=flat-square&logo=tableau&logoColor=1A73E8" />
+<img alt="Claude API" src="https://img.shields.io/badge/Claude%20API-21262d?style=flat-square&logo=claude&logoColor=D97757" />
+<img alt="pytest" src="https://img.shields.io/badge/pytest-21262d?style=flat-square&logo=pytest&logoColor=0A9EDC" />
+
+Ask business questions in plain English and get answers from **Tableau's governed semantic layer**, so the LLM picks fields and filters but never rewrites a metric. Includes a hand-written Python MCP client and agent loop with a read-only tool allowlist, timeouts and call tracing. A golden-answer suite checks the numbers against Tableau with no LLM involved.
+
+<img alt="golden answers: 3/3" src="https://img.shields.io/badge/golden%20answers-3%2F3-3ecf8e?style=flat-square&labelColor=21262d" /> <img alt="offline tests: 15/15" src="https://img.shields.io/badge/offline%20tests-15%2F15-3ecf8e?style=flat-square&labelColor=21262d" /> <img alt="tools: read only" src="https://img.shields.io/badge/tools-read%20only-3ecf8e?style=flat-square&labelColor=21262d" />
+
+<a href="https://github.com/Jaideepgupta/tableau-mcp-analytics-assistant"><img alt="Repo" src="https://img.shields.io/badge/Repo-238636?style=for-the-badge&logo=github&logoColor=white" /></a>
+
+</td>
+<td width="50%" valign="top">
+
+#### 🎯 AE Daily
+
+<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-21262d?style=flat-square&logo=javascript&logoColor=F7DF1E" />
+<img alt="Python" src="https://img.shields.io/badge/Python-21262d?style=flat-square&logo=python&logoColor=3776AB" />
+<img alt="WebAssembly" src="https://img.shields.io/badge/WebAssembly-21262d?style=flat-square&logo=webassembly&logoColor=654FF0" />
+<img alt="SQLite" src="https://img.shields.io/badge/SQLite-21262d?style=flat-square&logo=sqlite&logoColor=white" />
+<img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-21262d?style=flat-square&logo=githubactions&logoColor=2088FF" />
+
+An installable, offline practice app for analytics engineering interviews: SQL, Python, data modeling, dbt, warehousing and Tableau. SQL and Python answers are **executed and graded in the browser**, and an FSRS scheduler brings each concept back before you forget it. CI runs every reference answer before a release.
+
+<img alt="concepts: 63" src="https://img.shields.io/badge/concepts-63-3ecf8e?style=flat-square&labelColor=21262d" /> <img alt="questions: 126" src="https://img.shields.io/badge/questions-126-3ecf8e?style=flat-square&labelColor=21262d" /> <img alt="tests: 207/207" src="https://img.shields.io/badge/tests-207%2F207-3ecf8e?style=flat-square&labelColor=21262d" />
+
+<a href="https://jaideepgupta.github.io/ae-daily/"><img alt="Live App" src="https://img.shields.io/badge/Live%20App-0A7F5A?style=for-the-badge&logo=githubpages&logoColor=white" /></a> <a href="https://github.com/Jaideepgupta/ae-daily"><img alt="Repo" src="https://img.shields.io/badge/Repo-238636?style=for-the-badge&logo=github&logoColor=white" /></a>
 
 </td>
 </tr>
@@ -150,7 +185,7 @@ Finance, Sales, Marketing, Supply Chain, and Executive views for a consumer-elec
 <br>
 
 - **[BRSR / ESG Data Story](https://jaideepgupta.github.io/brsr-esg-data-story/)**: an interactive walkthrough of ESG capability data for 99 companies, covering Spearman correlation with Holm correction, Poisson regression (IRR), robust SEs, and ANOVA.
-- **[E-commerce Lakehouse ML Pipeline](https://github.com/Jaideepgupta/ecommerce-lakehouse-ml-pipeline)**: Databricks Bronze/Silver/Gold feature pipeline feeding purchase-prediction and recommendation models.
+- **[E-commerce Lakehouse ML Pipeline](https://github.com/Jaideepgupta/ecommerce-lakehouse-ml-pipeline)**: a solution design (architecture only, no code) for a Databricks lakehouse serving purchase-prediction and recommendation models.
 - **[AtliQ Hotels — Hospitality EDA](https://github.com/Jaideepgupta/hospitality-eda-atliq-hotels)**: Pandas analysis of occupancy, revenue, cancellations, and channel mix across four cities.
 - **[Sales & Finance Analytics](https://github.com/Jaideepgupta/Excel-Sales-Analytics)**: Excel / Power Query P&L across 15+ markets and 200+ customers.
 - **Reference notes:** [dbt cheatsheet](https://github.com/Jaideepgupta/dbt-cheatsheet) · [Tableau cheatsheet](https://github.com/Jaideepgupta/tableau-cheatsheet) · [SQL prep](https://github.com/Jaideepgupta/sql-prep)
@@ -257,7 +292,7 @@ Jun 2022 ── Dec 2023    SME → Product Analyst · TutorBin
 - **Snowflake + AWS S3:** loading raw files from S3 into Snowflake (external stages, `COPY INTO`, Snowpipe), with Tableau running on top of Snowflake
 - **Analytics engineering in depth:** dbt incremental models, snapshots (SCD2), contracts, and data-quality testing
 - **Tableau at scale:** semantic layers, extract vs. live trade-offs, and performance tuning on warehouse-backed data sources
-- **AI for analytics:** building with the **Tableau MCP server** (Model Context Protocol) so an LLM can query published data sources and Pulse metrics, alongside Tableau Next agentic analytics
+- **AI for analytics:** building on the **Tableau MCP server** (Model Context Protocol) in my [analytics assistant](https://github.com/Jaideepgupta/tableau-mcp-analytics-assistant) so an LLM can query published data sources and Pulse metrics, alongside Tableau Next agentic analytics
 
 <br>
 
