@@ -53,6 +53,8 @@ My recent work is end to end: metadata-driven ingestion with ADF, medallion tran
 - **Streaming:** a Kafka producer feeds Structured Streaming Bronze → Silver → Gold, with watermarking, deduplication, and separate checkpoints. An Airflow DAG runs the operations.
 - **Reliability:** dbt tests gate CI. Revenue, cost, and profit reconcile back to source, and re-running the full pipeline and diffing the results shows it is idempotent.
 
+<a href="https://github.com/Jaideepgupta/AtliQ-Commerce-End-to-End-Capstone"><img src="./assets/previews/atliq-dashboard.png" alt="AtliQ Commerce executive sales dashboard in Power BI" width="100%" /></a>
+
 <img alt="dbt models: 13/13 passing" src="https://img.shields.io/badge/dbt%20models-13%2F13%20passing-3ecf8e?style=flat-square&labelColor=21262d" /> <img alt="dbt tests: 18/18 passing" src="https://img.shields.io/badge/dbt%20tests-18%2F18%20passing-3ecf8e?style=flat-square&labelColor=21262d" /> <img alt="idempotency: verified" src="https://img.shields.io/badge/idempotency-verified-3ecf8e?style=flat-square&labelColor=21262d" />
 
 <a href="https://github.com/Jaideepgupta/AtliQ-Commerce-End-to-End-Capstone"><img alt="View Repo" src="https://img.shields.io/badge/View%20Repo-238636?style=for-the-badge&logo=github&logoColor=white" /></a>
@@ -75,6 +77,8 @@ My recent work is end to end: metadata-driven ingestion with ADF, medallion tran
 <img alt="Claude API" src="https://img.shields.io/badge/Claude%20API-21262d?style=flat-square&logo=claude&logoColor=D97757" />
 <img alt="pytest" src="https://img.shields.io/badge/pytest-21262d?style=flat-square&logo=pytest&logoColor=0A9EDC" />
 
+<a href="https://github.com/Jaideepgupta/tableau-mcp-analytics-assistant"><img src="./assets/previews/tableau-mcp.png" alt="Illustrated example: asked which region drives the rise in returns, the assistant queries Tableau and answers West, up from 9.4% to 13.0%" width="100%" /></a>
+
 Ask business questions in plain English and get answers from **Tableau's governed semantic layer**, so the LLM picks fields and filters but never rewrites a metric. Includes a hand-written Python MCP client and agent loop with a read-only tool allowlist, timeouts and call tracing. A golden-answer suite checks the numbers against Tableau with no LLM involved.
 
 <img alt="golden answers: 3/3" src="https://img.shields.io/badge/golden%20answers-3%2F3-3ecf8e?style=flat-square&labelColor=21262d" /> <img alt="offline tests: 15/15" src="https://img.shields.io/badge/offline%20tests-15%2F15-3ecf8e?style=flat-square&labelColor=21262d" /> <img alt="tools: read only" src="https://img.shields.io/badge/tools-read%20only-3ecf8e?style=flat-square&labelColor=21262d" />
@@ -91,6 +95,8 @@ Ask business questions in plain English and get answers from **Tableau's governe
 <img alt="WebAssembly" src="https://img.shields.io/badge/WebAssembly-21262d?style=flat-square&logo=webassembly&logoColor=654FF0" />
 <img alt="SQLite" src="https://img.shields.io/badge/SQLite-21262d?style=flat-square&logo=sqlite&logoColor=white" />
 <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-21262d?style=flat-square&logo=githubactions&logoColor=2088FF" />
+
+<a href="https://jaideepgupta.github.io/ae-daily/"><img src="./assets/previews/ae-daily.png" alt="AE Daily grading a SQL answer as correct" width="100%" /></a>
 
 An installable, offline practice app for analytics engineering interviews: SQL, Python, data modeling, dbt, warehousing and Tableau. SQL and Python answers are **executed and graded in the browser**, and an FSRS scheduler brings each concept back before you forget it. CI runs every reference answer before a release.
 
@@ -116,7 +122,9 @@ An installable, offline practice app for analytics engineering interviews: SQL, 
 <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-21262d?style=flat-square&logo=streamlit&logoColor=FF4B4B" />
 <img alt="pytest" src="https://img.shields.io/badge/pytest-21262d?style=flat-square&logo=pytest&logoColor=0A9EDC" />
 
-Predicts which of 10,000 SaaS accounts will churn, using product telemetry plus sentiment features from support tickets. In the data, negative sentiment shows up **2–3 weeks before** usage drops.
+<a href="https://jaideepgupta-customer-churn-intelligence---predictiv-app-qaupr1.streamlit.app/"><img src="./assets/previews/churn.png" alt="Customer churn dashboard: executive overview with accounts, ARR at risk and churn by plan" width="100%" /></a>
+
+Predicts which of 10,000 synthetic SaaS accounts will churn, using product telemetry plus sentiment features from support tickets. In the data, negative sentiment shows up **2–3 weeks before** usage drops.
 
 <img alt="recall: 98.7%" src="https://img.shields.io/badge/recall-98.7%25-3ecf8e?style=flat-square&labelColor=21262d" /> <img alt="ARR at risk: $9.09M" src="https://img.shields.io/badge/ARR%20at%20risk-%249.09M-3ecf8e?style=flat-square&labelColor=21262d" /> <img alt="tests: 50/50" src="https://img.shields.io/badge/tests-50%2F50-3ecf8e?style=flat-square&labelColor=21262d" />
 
@@ -133,6 +141,8 @@ Predicts which of 10,000 SaaS accounts will churn, using product telemetry plus 
 <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-21262d?style=flat-square&logo=postgresql&logoColor=4169E1" />
 <img alt="Next.js" src="https://img.shields.io/badge/Next.js-21262d?style=flat-square&logo=nextdotjs&logoColor=white" />
 <img alt="Docker" src="https://img.shields.io/badge/Docker-21262d?style=flat-square&logo=docker&logoColor=2496ED" />
+
+<a href="https://github.com/Jaideepgupta/Videoscribe"><img src="./assets/previews/videoscribe.png" alt="VideoScribe transcript view with keyword search, showing a sample transcript" width="100%" /></a>
 
 Turns a video link or upload into clean, searchable text. FastAPI hands jobs to Celery workers (yt-dlp + ffmpeg + speech-to-text), which write output to S3-compatible storage. Includes timestamp navigation, keyword search, and multi-format export.
 
@@ -169,6 +179,10 @@ Turns a video link or upload into clean, searchable text. FastAPI hands jobs to 
 <img alt="Power BI" src="https://img.shields.io/badge/Power%20BI-21262d?style=flat-square&logo=powerbi&logoColor=F2C811" />
 <img alt="SQL" src="https://img.shields.io/badge/SQL-21262d?style=flat-square" />
 <img alt="DAX" src="https://img.shields.io/badge/DAX-21262d?style=flat-square" />
+
+<a href="https://app.powerbi.com/view?r=eyJrIjoiMzBiNWE5NTgtYWRkYi00MmZlLWE3NmQtMzIzYmJmNzQzMWFkIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9"><img src="./assets/previews/bi360-sales.png" alt="Business Insights 360: Sales view in Power BI" width="100%" /></a>
+
+<a href="https://app.powerbi.com/view?r=eyJrIjoiMzBiNWE5NTgtYWRkYi00MmZlLWE3NmQtMzIzYmJmNzQzMWFkIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9"><img src="./assets/previews/bi360-finance.png" alt="Business Insights 360: Finance view with P&amp;L statement" width="100%" /></a>
 
 Finance, Sales, Marketing, Supply Chain, and Executive views for a consumer-electronics company across 27+ markets. Star schema over 1M+ transactions, tracking net sales, gross margin %, and forecast accuracy.
 
