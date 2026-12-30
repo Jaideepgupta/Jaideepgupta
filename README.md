@@ -4,7 +4,7 @@
 
 <a href="mailto:jaideepg.jg@gmail.com"><img alt="Email" src="./assets/ui/b-email.svg" /></a> <a href="https://linkedin.com/in/guptajaideep"><img alt="LinkedIn" src="./assets/ui/b-linkedin.svg" /></a> <a href="https://public.tableau.com/app/profile/jaideep.gupta7070/vizzes"><img alt="Tableau Public" src="./assets/ui/b-tableau-public.svg" /></a> <a href="https://codebasics.io/portfolio/Jaideep-Gupta"><img alt="Codebasics portfolio" src="./assets/ui/b-codebasics.svg" /></a> <a href="https://www.youtube.com/channel/UCMU9RMjwpglKIhV7HZ0m_5w"><img alt="YouTube" src="./assets/ui/b-youtube.svg" /></a>
 
-<sub>Noida, India &nbsp;·&nbsp; <a href="#about">About</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#experience">Experience</a> &nbsp;·&nbsp; <a href="#certificates">Certificates</a> &nbsp;·&nbsp; <a href="#contact">Contact</a></sub>
+<sub>Noida, India &nbsp;·&nbsp; <a href="#about">About</a> &nbsp;·&nbsp; <a href="#client-work">Client work</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#experience">Experience</a> &nbsp;·&nbsp; <a href="#certificates">Certificates</a> &nbsp;·&nbsp; <a href="#contact">Contact</a></sub>
 
 </div>
 
@@ -18,12 +18,69 @@ Most dashboard problems start upstream, in ingestion, modelling and data quality
 
 <table>
 <tr><td width="30%"><b>BI and visualization</b></td><td>Tableau Desktop, Cloud, Prep, Pulse and Next; Power BI; DAX; Excel</td></tr>
-<tr><td width="30%"><b>SQL and data modelling</b></td><td>SQL, window functions, query optimization, dimensional modelling, star schema</td></tr>
+<tr><td width="30%"><b>SQL and data modelling</b></td><td>SQL, window functions, query optimization, dimensional modelling, star schema, SCD Type 2</td></tr>
 <tr><td width="30%"><b>Analytics engineering</b></td><td>dbt, ELT, data quality testing, reconciliation, Git, GitHub Actions</td></tr>
-<tr><td width="30%"><b>Data engineering and cloud</b></td><td>Databricks, PySpark, Delta Lake, Kafka, Airflow, Azure Data Factory, Microsoft Fabric, Salesforce Data Cloud</td></tr>
+<tr><td width="30%"><b>Data engineering and cloud</b></td><td>Databricks, PySpark, Delta Lake, Kafka, Airflow, Azure Data Factory, Microsoft Fabric, Amazon RDS (PostgreSQL), Salesforce Data Cloud</td></tr>
 <tr><td width="30%"><b>Python and data science</b></td><td>Pandas, NumPy, SciPy, scikit-learn, statistical modelling</td></tr>
-<tr><td width="30%"><b>AI and apps</b></td><td>Model Context Protocol, Claude API, FastAPI, Docker</td></tr>
+<tr><td width="30%"><b>AI and apps</b></td><td>Tableau Agent, Model Context Protocol, Claude API, FastAPI, Docker</td></tr>
 <tr><td width="30%"><b>Product analytics</b></td><td>Funnel and cohort analysis, KPI tracking, Mixpanel</td></tr>
+</table>
+
+## <a id="client-work"></a><img alt="Client work" src="./assets/ui/h-client-work.svg" />
+
+Four client projects from my current role at Kloudrac Group. Client names and data are left out.
+
+<img src="./assets/realty-architecture.svg" alt="Real estate reporting: 15+ Salesforce extracts to Amazon S3, to PostgreSQL on Amazon RDS, to a star schema with 4 facts and 5 dimensions, to one Tableau view. The ingestion already existed; my work is the star schema and the dashboards." width="100%" />
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+#### Sales Reporting Data Model
+
+<sub><b>Real estate</b></sub>
+
+An existing AWS pipeline fed Tableau dashboards whose numbers did not match, because the data model was incorrect. I redesigned the PostgreSQL layer as a star schema, writing the SQL for **4 fact and 5 dimension tables**, with SCD Type 2 on the sales user. That fixed the mismatched numbers at the source and gave the client one view with global date filters and a 5-level sales hierarchy.
+
+<sub><b>Tools:</b> PostgreSQL (Amazon RDS) · SQL · Tableau</sub>
+
+</td>
+<td width="50%" valign="top">
+
+#### ERP and CRM Reporting
+
+<sub><b>Pharma</b></sub>
+
+The client needed Tableau reporting from Navision ERP and Salesforce, but the ERP connection failed on NTLM authentication. I worked with the ERP developer to get a new OData endpoint, arranged read-only Salesforce access and corrected its table relationships. The result is **9 dashboard pages** covering purchases, vendors, batch expiry, sales and inventory, now in client use.
+
+<sub><b>Tools:</b> Microsoft Navision · OData · Salesforce · Tableau Cloud</sub>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+#### Tableau Agent and Pulse Solution
+
+<sub><b>Real estate</b></sub>
+
+A property client wanted to use Tableau Agent on its own sales data. I arranged a read-only Salesforce integration user, used the agent to create calculations, dashboards and Pulse metrics, and presented a working **6-section sales solution** on live client data.
+
+<sub><b>Tools:</b> Tableau Agent · Tableau Pulse · Salesforce</sub>
+
+</td>
+<td width="50%" valign="top">
+
+#### Doctor-Referral Analytics App
+
+<sub><b>Healthcare</b></sub>
+
+An 8-hospital group needed to track its doctor-referral program across field teams. I built a **5-page Tableau app** covering 30K+ visits, 3.8K referrals and 45+ reps, with hospital-to-user drill-down, month-on-month comparison and chatbot outreach tracking. All 8 hospitals now share 6 standardized KPIs.
+
+<sub><b>Tools:</b> Tableau</sub>
+
+</td>
+</tr>
 </table>
 
 ## <a id="projects"></a><img alt="My projects" src="./assets/ui/h-my-projects.svg" />
@@ -297,10 +354,9 @@ An interactive walkthrough of ESG capability data for 99 companies: Spearman cor
 
 - Developed and maintained **20+ Tableau dashboards** used by 35+ business users for daily decisions
 - Delivered Tableau analytics for **11 client engagements across 6+ industries** (healthcare, pharma, real estate, logistics, manufacturing, renewable energy), from requirements gathering to dashboard handover
-- Built a **5-page Tableau app** for an 8-hospital doctor-referral program (30K+ field visits, 3.8K referrals, 45+ reps), with drill-through from network to hospital to rep, parameters and month-on-month calculations
-- Standardized **6 program KPIs** with definitions documented inside the dashboard, so all 8 hospitals measured performance the same way
-- Built an executive revenue and inventory dashboard for a real-estate business, with quarter-on-quarter comparisons and 5-level sales-hierarchy filters across 15+ projects
-- Built **6 Tableau Next POCs** on Salesforce Data Cloud for manufacturing, real-estate and healthcare prospects, showing agentic analytics and AI-driven insights
+- Cut average report generation time from **8 minutes to 3** by optimizing calculated fields, parameters and filters
+- Built a hospital CRM analytics suite: lead conversion, patient funnel, booking revenue and inventory
+- Built **6 Tableau Next POCs** on Salesforce Data Cloud for manufacturing, real-estate and healthcare prospects, contributing to 4 new client pitches
 
 </details>
 
@@ -319,7 +375,7 @@ An interactive walkthrough of ESG capability data for 99 companies: Spearman cor
 <br>
 
 - Led BI and reporting projects for **2 enterprise clients**, from requirements to stakeholder sign-off
-- Built reusable SQL templates and standardized KPI definitions, giving **3 departments** one shared analytics framework
+- Built reusable reporting templates and standardized KPI definitions, giving **3 departments** one shared analytics framework
 
 </details>
 
@@ -327,7 +383,7 @@ An interactive walkthrough of ESG capability data for 99 companies: Spearman cor
 <summary><b>Subject Matter Expert → Product Analyst</b> · TutorBin &nbsp; <code>Jun 2022 – Dec 2023</code></summary>
 <br>
 
-- **Product Analyst (Sep to Dec 2023):** found a 22% drop-off at onboarding in Mixpanel, leading to UX changes that lifted feature adoption by 15%
+- **Product Analyst (Sep to Dec 2023):** found a 22% drop-off at onboarding in Mixpanel, leading to UX changes
 - Built dashboards tracking DAU (12K+), 30-day retention, conversion and feature adoption for product and leadership
 - Ran funnel and cohort analyses to compare user groups and inform feature prioritisation
 - **Subject Matter Expert (Jun 2022 to Sep 2023):** mentored **100+** students and professionals in statistics, SQL, Power BI and Tableau, and managed 6 interns

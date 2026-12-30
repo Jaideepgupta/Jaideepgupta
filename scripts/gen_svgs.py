@@ -108,6 +108,15 @@ def healthcare():
     return svg(W, h, "Healthcare Data Platform architecture", "\n".join(body))
 
 
+def realty():
+    h = 210
+    nodes = [("Salesforce", "15+ extracts", BLUE), ("Amazon S3", "6 loads a day", BRONZE), ("PostgreSQL", "Amazon RDS", SILVER),
+             ("Star schema", "4 facts, 5 dims", GOLD), ("Tableau", "one global view", BLUE)]
+    body = [panel(h), draw(M, 56, "Rebuilding the data model behind the dashboards", 20, PAPER, "display", 600), flow(76, nodes),
+            draw(M, 180, "The ingestion already existed. My work is the PostgreSQL star schema and the dashboards.", 15, MIST)]
+    return svg(W, h, "Real estate reporting: data model and dashboards", "\n".join(body))
+
+
 def heading(text, size):
     w = width(text, "display", 700, size)
     return svg(round(w + 2), round(size * 1.3), text, draw(0, size * 0.98, text, size, HEADING, "display", 700))
@@ -120,7 +129,7 @@ def button(text, solid):
     return svg(w, 34, text, box + draw(w / 2, 22.3, text, 15, PAPER if solid else HEADING, "text", 600, "middle"))
 
 
-SECTIONS = ["About me", "Key skills", "My projects", "My experience", "Certificates and education", "Let's connect"]
+SECTIONS = ["About me", "Key skills", "Client work", "My projects", "My experience", "Certificates and education", "Let's connect"]
 CATEGORIES = ["Data engineering", "Tableau", "Power BI", "Python", "More projects", "Currently learning"]
 SOLID = ["Email", "LinkedIn", "Live dashboard", "Live demo", "Live app"]
 OUTLINE = ["Tableau Public", "Codebasics", "YouTube", "Code"]
@@ -135,7 +144,7 @@ if __name__ == "__main__":
     ui = out / "ui"
     ui.mkdir(parents=True, exist_ok=True)
     files = {out / "profile-banner.svg": banner(), out / "atliq-architecture.svg": atliq(),
-             out / "healthcare-architecture.svg": healthcare()}
+             out / "healthcare-architecture.svg": healthcare(), out / "realty-architecture.svg": realty()}
     files |= {ui / f"h-{slug(t)}.svg": heading(t, 30) for t in SECTIONS}
     files |= {ui / f"h-{slug(t)}.svg": heading(t, 23) for t in CATEGORIES}
     files |= {ui / f"b-{slug(t)}.svg": button(t, t in SOLID) for t in SOLID + OUTLINE}
