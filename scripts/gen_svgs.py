@@ -196,9 +196,53 @@ def atliq() -> str:
 """
 
 
+def healthcare() -> str:
+    h = 562
+    nodes = [
+        ("10 CSVs", "hospital data", BLUE),
+        ("Bronze", "raw Delta", BRONZE),
+        ("Staging", "10 dbt views", SILVER),
+        ("Intermediate", "7 dbt tables", PURPLE),
+        ("Marts", "7 dbt tables", GOLD),
+        ("Tests", "20 dbt tests", ACCENT),
+    ]
+
+    def box(x, y, w, title, sub, color):
+        return (
+            f'<rect x="{x}" y="{y}" width="{w}" height="62" rx="10" fill="{BG0}" stroke="{color}" stroke-width="1.5"/>'
+            f'<text x="{x + w/2}" y="{y + 27}" font-family="{MONO}" font-size="15" font-weight="700" fill="{color}" text-anchor="middle">{title}</text>'
+            f'<text x="{x + w/2}" y="{y + 47}" font-family="{FONT}" font-size="12" fill="{MUTED}" text-anchor="middle">{sub}</text>'
+        )
+
+    dims = [
+        (48, 306, "dim_patient"), (48, 386, "dim_doctor"), (48, 466, "dim_department"),
+        (752, 386, "dim_date"), (752, 466, "dim_insurance"),
+    ]
+    links = "".join(
+        f'<line x1="{x + 200 if x < 400 else x}" y1="{y + 31}" x2="{380 if x < 400 else 620}" y2="{497 if n == "dim_insurance" else 417}" stroke="{BORDER}" stroke-width="2"/>'
+        for x, y, n in dims
+    )
+    stars = "".join(box(x, y, 200, n, "dimension", BLUE) for x, y, n in dims)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-labelledby="t d">
+<title id="t">Healthcare Data Platform architecture</title>
+<desc id="d">Ten hospital CSVs load to Bronze on Databricks, then dbt staging, intermediate and mart layers build a star schema: fact_encounter joins patient, doctor, department and date; fact_billing joins insurance.</desc>
+{defs()}
+{frame(h)}
+<text x="{MARGIN}" y="56" font-family="{FONT}" font-size="24" font-weight="700" fill="{TEXT}">Healthcare Data Platform <tspan fill="{MUTED}" font-weight="400">· Databricks + dbt</tspan></text>
+{pipeline(100, nodes, h=66, line_id="health", dur=7)}
+<text x="{MARGIN}" y="250" font-family="{FONT}" font-size="18" font-weight="700" fill="{TEXT}">Gold star schema</text>
+{links}
+{stars}
+{box(380, 386, 240, "fact_encounter", "one row per encounter", GOLD)}
+{box(380, 466, 240, "fact_billing", "one row per bill", GOLD)}
+</svg>
+"""
+
+
 if __name__ == "__main__":
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
-    for name, fn in (("profile-banner", banner), ("stats", stats), ("atliq-architecture", atliq)):
+    for name, fn in (("profile-banner", banner), ("stats", stats), ("atliq-architecture", atliq),
+                     ("healthcare-architecture", healthcare)):
         (out / f"{name}.svg").write_text(fn(), encoding="utf-8")
     print("wrote", sorted(p.name for p in out.iterdir()))
