@@ -1,7 +1,8 @@
 """Generate the profile README SVG assets (banner, stats card, AtliQ architecture).
 
-Writes a dark and a light variant of each SVG; the README picks one with
-<picture> + prefers-color-scheme so the cards match the viewer's GitHub theme.
+Writes one dark card per asset. The cards carry their own background, so they
+read on both GitHub themes. (A <picture> light/dark pair followed the OS setting,
+which put light cards on a dark page when the two settings differed.)
 
 Usage: python scripts/gen_svgs.py assets
 """
@@ -195,25 +196,9 @@ def atliq() -> str:
 """
 
 
-THEMES = {
-    "dark": dict(BG0="#0d1117", BG1="#161b22", BORDER="#30363d", TEXT="#e6edf3", MUTED="#8b949e",
-                 ACCENT="#3ecf8e", BLUE="#58a6ff", BRONZE="#cd7f32", SILVER="#c9d1d9",
-                 GOLD="#e3b341", PURPLE="#bc8cff", DOT="#ffffff"),
-    "light": dict(BG0="#ffffff", BG1="#f6f8fa", BORDER="#d0d7de", TEXT="#1f2328", MUTED="#59636e",
-                  ACCENT="#1a7f37", BLUE="#0969da", BRONZE="#a0522d", SILVER="#57606a",
-                  GOLD="#9a6700", PURPLE="#8250df", DOT="#000000"),
-}
-
-
-def apply_theme(name: str) -> None:
-    globals().update(THEMES[name])
-
-
 if __name__ == "__main__":
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
-    for theme, suffix in (("dark", ""), ("light", "-light")):
-        apply_theme(theme)
-        for name, fn in (("profile-banner", banner), ("stats", stats), ("atliq-architecture", atliq)):
-            (out / f"{name}{suffix}.svg").write_text(fn(), encoding="utf-8")
+    for name, fn in (("profile-banner", banner), ("stats", stats), ("atliq-architecture", atliq)):
+        (out / f"{name}.svg").write_text(fn(), encoding="utf-8")
     print("wrote", sorted(p.name for p in out.iterdir()))
