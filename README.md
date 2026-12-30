@@ -1,33 +1,32 @@
 <div align="center">
 
-<img src="./assets/profile-banner.svg" alt="Jaideep Gupta: Tableau Developer moving into Analytics & Data Engineering. Animated pipeline from sources through bronze, silver and gold layers to Tableau and Power BI." width="100%" />
+<img src="./assets/profile-banner.svg" alt="Jaideep Gupta, Tableau Developer and Analytics Engineer. The same thirty data points shown raw, modelled and charted." width="100%" />
 
-[![Email](https://img.shields.io/badge/-Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:jaideepg.jg@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/guptajaideep)
-[![Tableau Public](https://img.shields.io/badge/-Tableau%20Public-1A73E8?style=for-the-badge&logo=tableau&logoColor=white)](https://public.tableau.com/app/profile/jaideep.gupta7070/vizzes)
-[![Portfolio](https://img.shields.io/badge/-Portfolio-6E40C9?style=for-the-badge&logo=googlechrome&logoColor=white)](https://codebasics.io/portfolio/Jaideep-Gupta)
-[![YouTube](https://img.shields.io/badge/-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/channel/UCMU9RMjwpglKIhV7HZ0m_5w)
+<a href="mailto:jaideepg.jg@gmail.com"><img alt="Email" src="./assets/ui/b-email.svg" /></a> <a href="https://linkedin.com/in/guptajaideep"><img alt="LinkedIn" src="./assets/ui/b-linkedin.svg" /></a> <a href="https://public.tableau.com/app/profile/jaideep.gupta7070/vizzes"><img alt="Tableau Public" src="./assets/ui/b-tableau-public.svg" /></a> <a href="https://codebasics.io/portfolio/Jaideep-Gupta"><img alt="Codebasics portfolio" src="./assets/ui/b-codebasics.svg" /></a> <a href="https://www.youtube.com/channel/UCMU9RMjwpglKIhV7HZ0m_5w"><img alt="YouTube" src="./assets/ui/b-youtube.svg" /></a>
 
-<sub>📍 Noida, India &nbsp;·&nbsp; <a href="#about">About</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#experience">Experience</a> &nbsp;·&nbsp; <a href="#certificates">Certificates</a> &nbsp;·&nbsp; <a href="#contact">Contact</a></sub>
+<sub>Noida, India &nbsp;·&nbsp; <a href="#about">About</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="#experience">Experience</a> &nbsp;·&nbsp; <a href="#certificates">Certificates</a> &nbsp;·&nbsp; <a href="#contact">Contact</a></sub>
 
 </div>
 
-## About Me <a id="about"></a>
+## <a id="about"></a><img alt="About me" src="./assets/ui/h-about-me.svg" />
 
-I'm a Tableau Developer with 4+ years building BI for healthcare, real estate, EdTech and enterprise teams. Most dashboard problems start upstream, in ingestion, modeling and data quality, so I now build that layer too: ADF ingestion, Databricks medallion transforms, dbt models with tests in CI, and the Tableau or Power BI layer on top.
+I'm a Tableau Developer and Analytics Engineer with 4+ years in BI. I've built and maintained **50+ dashboards** used by 40+ stakeholders across healthcare, real estate, EdTech and enterprise teams.
 
-<img src="./assets/stats.svg" alt="4+ years in BI and analytics · 11 client engagements · 6+ industries · 6 Tableau Next POCs" width="100%" />
+Most dashboard problems start upstream, in ingestion, modelling and data quality. So I now build that layer too: ADF ingestion, Databricks medallion transforms, dbt models with tests in CI, and the Tableau or Power BI layer on top.
 
-### Key Skills
+## <a id="skills"></a><img alt="Key skills" src="./assets/ui/h-key-skills.svg" />
 
-| | |
-|---|---|
-| **Data engineering** | Databricks · dbt · Spark · Kafka · Airflow · Azure Data Factory · Microsoft Fabric |
-| **BI** | Tableau · Tableau Next · Tableau Pulse · Salesforce Data Cloud · Power BI · DAX · Excel · Mixpanel |
-| **Languages and databases** | SQL · Python · PostgreSQL · MySQL |
-| **Engineering** | Git · GitHub Actions · Docker · FastAPI · Model Context Protocol |
+<table>
+<tr><td width="30%"><b>BI and visualization</b></td><td>Tableau Desktop, Cloud, Prep, Pulse and Next; Power BI; DAX; Excel</td></tr>
+<tr><td width="30%"><b>SQL and data modelling</b></td><td>SQL, window functions, query optimization, dimensional modelling, star schema</td></tr>
+<tr><td width="30%"><b>Analytics engineering</b></td><td>dbt, ELT, data quality testing, reconciliation, Git, GitHub Actions</td></tr>
+<tr><td width="30%"><b>Data engineering and cloud</b></td><td>Databricks, PySpark, Delta Lake, Kafka, Airflow, Azure Data Factory, Microsoft Fabric, Salesforce Data Cloud</td></tr>
+<tr><td width="30%"><b>Python and data science</b></td><td>Pandas, NumPy, SciPy, scikit-learn, statistical modelling</td></tr>
+<tr><td width="30%"><b>AI and apps</b></td><td>Model Context Protocol, Claude API, FastAPI, Docker</td></tr>
+<tr><td width="30%"><b>Product analytics</b></td><td>Funnel and cohort analysis, KPI tracking, Mixpanel</td></tr>
+</table>
 
-## My Projects <a id="projects"></a>
+## <a id="projects"></a><img alt="My projects" src="./assets/ui/h-my-projects.svg" />
 
 <table>
 <tr>
@@ -39,7 +38,7 @@ I'm a Tableau Developer with 4+ years building BI for healthcare, real estate, E
 </tr>
 </table>
 
-### Data Engineering <a id="data-engineering"></a>
+### <a id="data-engineering"></a><img alt="Data engineering" src="./assets/ui/h-data-engineering.svg" />
 
 <table>
 <tr>
@@ -69,7 +68,7 @@ An end-to-end platform, from an OLTP source to a tested Gold star schema and an 
 
 <sub><b>Tools:</b> Azure SQL · ADF · ADLS Gen2 · Databricks · dbt · Kafka · Airflow · Microsoft Fabric · Power BI · GitHub Actions</sub>
 
-<a href="https://github.com/Jaideepgupta/AtliQ-Commerce-End-to-End-Capstone"><img alt="Code" src="https://img.shields.io/badge/Code-30363d?style=for-the-badge&logo=github&logoColor=white" /></a>
+<a href="https://github.com/Jaideepgupta/AtliQ-Commerce-End-to-End-Capstone"><img alt="Code" src="./assets/ui/b-code.svg" /></a>
 
 </td>
 </tr>
@@ -94,13 +93,13 @@ A medallion lakehouse that turns 10 synthetic hospital datasets into a star sche
 
 <sub><b>Tools:</b> Databricks · Delta Lake · Unity Catalog · dbt · ADLS Gen2</sub>
 
-<a href="https://github.com/Jaideepgupta/Healthcare-Data-Platform"><img alt="Code" src="https://img.shields.io/badge/Code-30363d?style=for-the-badge&logo=github&logoColor=white" /></a>
+<a href="https://github.com/Jaideepgupta/Healthcare-Data-Platform"><img alt="Code" src="./assets/ui/b-code.svg" /></a>
 
 </td>
 </tr>
 </table>
 
-### Tableau <a id="tableau"></a>
+### <a id="tableau"></a><img alt="Tableau" src="./assets/ui/h-tableau.svg" />
 
 <table>
 <tr>
@@ -116,7 +115,7 @@ A medallion lakehouse that turns 10 synthetic hospital datasets into a star sche
 
 <sub><b>Tools:</b> Tableau · Excel</sub>
 
-<a href="https://jaideepgupta.github.io/Jaideepgupta/pharmacy-dashboard.html"><img alt="Live Dashboard" src="https://img.shields.io/badge/Live%20Dashboard-1a7f37?style=for-the-badge" /></a> <a href="https://github.com/Jaideepgupta/Pharmacy-sales-dashboard"><img alt="Code" src="https://img.shields.io/badge/Code-30363d?style=for-the-badge&logo=github&logoColor=white" /></a>
+<a href="https://jaideepgupta.github.io/Jaideepgupta/pharmacy-dashboard.html"><img alt="Live Dashboard" src="./assets/ui/b-live-dashboard.svg" /></a> <a href="https://github.com/Jaideepgupta/Pharmacy-sales-dashboard"><img alt="Code" src="./assets/ui/b-code.svg" /></a>
 
 </td>
 <td width="50%" valign="top">
@@ -131,7 +130,7 @@ A medallion lakehouse that turns 10 synthetic hospital datasets into a star sche
 
 <sub><b>Tools:</b> Tableau Extensions API · JavaScript · Python · Vercel</sub>
 
-<a href="https://india-analytics-portfolio.vercel.app"><img alt="Live Demo" src="https://img.shields.io/badge/Live%20Demo-1a7f37?style=for-the-badge" /></a> <a href="https://github.com/Jaideepgupta/Tableau-data-app"><img alt="Code" src="https://img.shields.io/badge/Code-30363d?style=for-the-badge&logo=github&logoColor=white" /></a>
+<a href="https://india-analytics-portfolio.vercel.app"><img alt="Live Demo" src="./assets/ui/b-live-demo.svg" /></a> <a href="https://github.com/Jaideepgupta/Tableau-data-app"><img alt="Code" src="./assets/ui/b-code.svg" /></a>
 
 </td>
 </tr>
@@ -151,13 +150,13 @@ Ask questions in plain English and get answers from **Tableau's governed semanti
 
 <sub><b>Tools:</b> Python · Model Context Protocol · Tableau Cloud · Tableau Pulse · Claude API · pytest</sub>
 
-<a href="https://github.com/Jaideepgupta/tableau-mcp-analytics-assistant"><img alt="Code" src="https://img.shields.io/badge/Code-30363d?style=for-the-badge&logo=github&logoColor=white" /></a>
+<a href="https://github.com/Jaideepgupta/tableau-mcp-analytics-assistant"><img alt="Code" src="./assets/ui/b-code.svg" /></a>
 
 </td>
 </tr>
 </table>
 
-### Power BI <a id="power-bi"></a>
+### <a id="power-bi"></a><img alt="Power BI" src="./assets/ui/h-power-bi.svg" />
 
 <table>
 <tr>
@@ -173,7 +172,7 @@ Finance, Sales, Marketing, Supply Chain and Executive views across 27+ markets. 
 
 <sub><b>Tools:</b> Power BI · DAX · SQL · Excel</sub>
 
-<a href="https://app.powerbi.com/view?r=eyJrIjoiMzBiNWE5NTgtYWRkYi00MmZlLWE3NmQtMzIzYmJmNzQzMWFkIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9"><img alt="Live Dashboard" src="https://img.shields.io/badge/Live%20Dashboard-1a7f37?style=for-the-badge" /></a> <a href="https://github.com/Jaideepgupta/Business_Insights_360"><img alt="Code" src="https://img.shields.io/badge/Code-30363d?style=for-the-badge&logo=github&logoColor=white" /></a>
+<a href="https://app.powerbi.com/view?r=eyJrIjoiMzBiNWE5NTgtYWRkYi00MmZlLWE3NmQtMzIzYmJmNzQzMWFkIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9"><img alt="Live Dashboard" src="./assets/ui/b-live-dashboard.svg" /></a> <a href="https://github.com/Jaideepgupta/Business_Insights_360"><img alt="Code" src="./assets/ui/b-code.svg" /></a>
 
 </td>
 <td width="50%" valign="top">
@@ -188,13 +187,13 @@ Tracks revenue, spend, ROAS and payouts by influencer, platform and product, on 
 
 <sub><b>Tools:</b> Power BI · DAX · Python · Faker</sub>
 
-<a href="https://github.com/Jaideepgupta/Healthkart-Dashboard"><img alt="Code" src="https://img.shields.io/badge/Code-30363d?style=for-the-badge&logo=github&logoColor=white" /></a>
+<a href="https://github.com/Jaideepgupta/Healthkart-Dashboard"><img alt="Code" src="./assets/ui/b-code.svg" /></a>
 
 </td>
 </tr>
 </table>
 
-### Python <a id="python"></a>
+### <a id="python"></a><img alt="Python" src="./assets/ui/h-python.svg" />
 
 <table>
 <tr>
@@ -210,7 +209,7 @@ Predicts churn for 10,000 synthetic SaaS accounts from product usage and support
 
 <sub><b>Tools:</b> Python · scikit-learn · NLP · Streamlit · pytest</sub>
 
-<a href="https://jaideepgupta-customer-churn-intelligence---predictiv-app-qaupr1.streamlit.app/"><img alt="Live App" src="https://img.shields.io/badge/Live%20App-1a7f37?style=for-the-badge" /></a> <a href="https://github.com/Jaideepgupta/Customer-Churn-Intelligence---Predictive-Analytics---NLP"><img alt="Code" src="https://img.shields.io/badge/Code-30363d?style=for-the-badge&logo=github&logoColor=white" /></a>
+<a href="https://jaideepgupta-customer-churn-intelligence---predictiv-app-qaupr1.streamlit.app/"><img alt="Live App" src="./assets/ui/b-live-app.svg" /></a> <a href="https://github.com/Jaideepgupta/Customer-Churn-Intelligence---Predictive-Analytics---NLP"><img alt="Code" src="./assets/ui/b-code.svg" /></a>
 
 </td>
 <td width="50%" valign="top">
@@ -225,13 +224,13 @@ Analysis of about 134K bookings across four cities: occupancy, realised revenue,
 
 <sub><b>Tools:</b> Python · Pandas · NumPy · Matplotlib · Seaborn</sub>
 
-<a href="https://github.com/Jaideepgupta/hospitality-eda-atliq-hotels"><img alt="Code" src="https://img.shields.io/badge/Code-30363d?style=for-the-badge&logo=github&logoColor=white" /></a>
+<a href="https://github.com/Jaideepgupta/hospitality-eda-atliq-hotels"><img alt="Code" src="./assets/ui/b-code.svg" /></a>
 
 </td>
 </tr>
 </table>
 
-### More <a id="more"></a>
+### <a id="more"></a><img alt="More projects" src="./assets/ui/h-more-projects.svg" />
 
 <table>
 <tr>
@@ -247,7 +246,7 @@ An offline practice app for analytics engineering interviews. SQL and Python ans
 
 <sub><b>Tools:</b> JavaScript · WebAssembly · SQLite · Python · GitHub Actions</sub>
 
-<a href="https://jaideepgupta.github.io/ae-daily/"><img alt="Live App" src="https://img.shields.io/badge/Live%20App-1a7f37?style=for-the-badge" /></a> <a href="https://github.com/Jaideepgupta/ae-daily"><img alt="Code" src="https://img.shields.io/badge/Code-30363d?style=for-the-badge&logo=github&logoColor=white" /></a>
+<a href="https://jaideepgupta.github.io/ae-daily/"><img alt="Live App" src="./assets/ui/b-live-app.svg" /></a> <a href="https://github.com/Jaideepgupta/ae-daily"><img alt="Code" src="./assets/ui/b-code.svg" /></a>
 
 </td>
 <td width="50%" valign="top">
@@ -262,7 +261,7 @@ Turns a video link or upload into clean, searchable text. FastAPI hands jobs to 
 
 <sub><b>Tools:</b> FastAPI · Celery · Redis · PostgreSQL · Next.js · Docker</sub>
 
-<a href="https://github.com/Jaideepgupta/Videoscribe"><img alt="Code" src="https://img.shields.io/badge/Code-30363d?style=for-the-badge&logo=github&logoColor=white" /></a>
+<a href="https://github.com/Jaideepgupta/Videoscribe"><img alt="Code" src="./assets/ui/b-code.svg" /></a>
 
 </td>
 </tr>
@@ -282,7 +281,7 @@ An interactive walkthrough of ESG capability data for 99 companies: Spearman cor
 
 <sub><b>Tools:</b> Statistics · Excel · SPSS · HTML</sub>
 
-<a href="https://jaideepgupta.github.io/brsr-esg-data-story/"><img alt="Live Demo" src="https://img.shields.io/badge/Live%20Demo-1a7f37?style=for-the-badge" /></a> <a href="https://github.com/Jaideepgupta/brsr-esg-data-story"><img alt="Code" src="https://img.shields.io/badge/Code-30363d?style=for-the-badge&logo=github&logoColor=white" /></a>
+<a href="https://jaideepgupta.github.io/brsr-esg-data-story/"><img alt="Live Demo" src="./assets/ui/b-live-demo.svg" /></a> <a href="https://github.com/Jaideepgupta/brsr-esg-data-story"><img alt="Code" src="./assets/ui/b-code.svg" /></a>
 
 </td>
 </tr>
@@ -290,19 +289,13 @@ An interactive walkthrough of ESG capability data for 99 companies: Spearman cor
 
 **Also:** [Excel sales and finance analytics](https://github.com/Jaideepgupta/Excel-Sales-Analytics) · [E-commerce lakehouse solution design](https://github.com/Jaideepgupta/ecommerce-lakehouse-ml-pipeline) · [dbt cheatsheet](https://github.com/Jaideepgupta/dbt-cheatsheet) · [Tableau cheatsheet](https://github.com/Jaideepgupta/tableau-cheatsheet) · [SQL prep](https://github.com/Jaideepgupta/sql-prep)
 
-## My Experience <a id="experience"></a>
-
-```
-Aug 2025 ── Present     Tableau Developer · Kloudrac Group
-Sep 2024 ── Aug 2025    Freelance Data Analyst
-Jan 2024 ── Sep 2024    Associate Solution Leader · Brane Enterprises
-Jun 2022 ── Dec 2023    SME → Product Analyst · TutorBin
-```
+## <a id="experience"></a><img alt="My experience" src="./assets/ui/h-my-experience.svg" />
 
 <details open>
 <summary><b>Tableau Developer</b> · Kloudrac Group &nbsp; <code>Aug 2025 – Present</code></summary>
 <br>
 
+- Developed and maintained **20+ Tableau dashboards** used by 35+ business users for daily decisions
 - Delivered Tableau analytics for **11 client engagements across 6+ industries** (healthcare, pharma, real estate, logistics, manufacturing, renewable energy), from requirements gathering to dashboard handover
 - Built a **5-page Tableau app** for an 8-hospital doctor-referral program (30K+ field visits, 3.8K referrals, 45+ reps), with drill-through from network to hospital to rep, parameters and month-on-month calculations
 - Standardized **6 program KPIs** with definitions documented inside the dashboard, so all 8 hospitals measured performance the same way
@@ -315,9 +308,9 @@ Jun 2022 ── Dec 2023    SME → Product Analyst · TutorBin
 <summary><b>Freelance Data Analyst</b> &nbsp; <code>Sep 2024 – Aug 2025</code></summary>
 <br>
 
-- Delivered analytics projects for clients in Tableau, Power BI, SQL and Excel, covering data cleaning, KPI design and dashboards
+- Delivered **9 end-to-end analytics projects** across 4 industries in Tableau and Power BI, from data cleaning to dashboards
 - Built revenue, retention and lead-conversion dashboards that moved clients' recurring reporting from manual Excel files to interactive BI
-- Trained 50+ students and professionals in SQL, Tableau and Power BI
+- Trained **20+** professionals and students in SQL, Tableau and Power BI
 
 </details>
 
@@ -325,8 +318,8 @@ Jun 2022 ── Dec 2023    SME → Product Analyst · TutorBin
 <summary><b>Associate Solution Leader</b> · Brane Enterprises &nbsp; <code>Jan 2024 – Sep 2024</code></summary>
 <br>
 
-- Delivered BI and reporting projects for enterprise stakeholders end to end, from requirements gathering to sign-off
-- Built reusable SQL templates and standardized KPI definitions so teams reported with consistent metric logic instead of separate spreadsheets
+- Led BI and reporting projects for **2 enterprise clients**, from requirements to stakeholder sign-off
+- Built reusable SQL templates and standardized KPI definitions, giving **3 departments** one shared analytics framework
 
 </details>
 
@@ -334,21 +327,21 @@ Jun 2022 ── Dec 2023    SME → Product Analyst · TutorBin
 <summary><b>Subject Matter Expert → Product Analyst</b> · TutorBin &nbsp; <code>Jun 2022 – Dec 2023</code></summary>
 <br>
 
-- Analysed onboarding behaviour in Mixpanel and identified funnel drop-off points, giving the product team evidence to prioritise improvements
-- Built dashboards tracking DAU, 30-day retention, conversion and feature adoption for product and leadership
+- **Product Analyst (Sep to Dec 2023):** found a 22% drop-off at onboarding in Mixpanel, leading to UX changes that lifted feature adoption by 15%
+- Built dashboards tracking DAU (12K+), 30-day retention, conversion and feature adoption for product and leadership
 - Ran funnel and cohort analyses to compare user groups and inform feature prioritisation
-- Mentored 50+ students and professionals in statistics, SQL, Power BI and Tableau; supervised interns
+- **Subject Matter Expert (Jun 2022 to Sep 2023):** mentored **100+** students and professionals in statistics, SQL, Power BI and Tableau, and managed 6 interns
 
 </details>
 
-### Currently learning
+### <a id="learning"></a><img alt="Currently learning" src="./assets/ui/h-currently-learning.svg" />
 
 - **Snowflake + AWS S3:** loading raw files from S3 into Snowflake (external stages, `COPY INTO`, Snowpipe), with Tableau running on top of Snowflake
 - **Analytics engineering in depth:** dbt incremental models, snapshots (SCD2), contracts, and data-quality testing
 - **Tableau at scale:** semantic layers, extract vs. live trade-offs, and performance tuning on warehouse-backed data sources
 - **AI for analytics:** building on the **Tableau MCP server** (Model Context Protocol) in my [analytics assistant](https://github.com/Jaideepgupta/tableau-mcp-analytics-assistant) so an LLM can query published data sources and Pulse metrics, alongside Tableau Next agentic analytics
 
-## Certificates & Education <a id="certificates"></a>
+## <a id="certificates"></a><img alt="Certificates and education" src="./assets/ui/h-certificates-and-education.svg" />
 
 <table>
 <tr>
@@ -382,16 +375,12 @@ Jun 2022 ── Dec 2023    SME → Product Analyst · TutorBin
 
 Certificates are from Codebasics. [View them on my portfolio](https://codebasics.io/portfolio/Jaideep-Gupta).
 
-## Let's Connect <a id="contact"></a>
+## <a id="contact"></a><img alt="Let's connect" src="./assets/ui/h-lets-connect.svg" />
 
 <div align="center">
 
-**Open to Tableau Developer and Analytics Engineer roles.**
+Open to Tableau Developer and Analytics Engineer roles.
 
-[![Email](https://img.shields.io/badge/-Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:jaideepg.jg@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/guptajaideep)
-[![Tableau Public](https://img.shields.io/badge/-Tableau%20Public-1A73E8?style=for-the-badge&logo=tableau&logoColor=white)](https://public.tableau.com/app/profile/jaideep.gupta7070/vizzes)
-[![Portfolio](https://img.shields.io/badge/-Portfolio-6E40C9?style=for-the-badge&logo=googlechrome&logoColor=white)](https://codebasics.io/portfolio/Jaideep-Gupta)
-[![YouTube](https://img.shields.io/badge/-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/channel/UCMU9RMjwpglKIhV7HZ0m_5w)
+<a href="mailto:jaideepg.jg@gmail.com"><img alt="Email" src="./assets/ui/b-email.svg" /></a> <a href="https://linkedin.com/in/guptajaideep"><img alt="LinkedIn" src="./assets/ui/b-linkedin.svg" /></a> <a href="https://public.tableau.com/app/profile/jaideep.gupta7070/vizzes"><img alt="Tableau Public" src="./assets/ui/b-tableau-public.svg" /></a> <a href="https://codebasics.io/portfolio/Jaideep-Gupta"><img alt="Codebasics portfolio" src="./assets/ui/b-codebasics.svg" /></a> <a href="https://www.youtube.com/channel/UCMU9RMjwpglKIhV7HZ0m_5w"><img alt="YouTube" src="./assets/ui/b-youtube.svg" /></a>
 
 </div>

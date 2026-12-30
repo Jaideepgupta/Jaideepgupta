@@ -1,248 +1,144 @@
-"""Generate the profile README SVG assets (banner, stats card, AtliQ architecture).
+"""Generate every drawn asset in the profile README.
 
-Writes one dark card per asset. The cards carry their own background, so they
-read on both GitHub themes. (A <picture> light/dark pair followed the OS setting,
-which put light cards on a dark page when the two settings differed.)
-
-Usage: python scripts/gen_svgs.py assets
+Usage:
+    pip install fonttools brotli uharfbuzz
+    python scripts/gen_svgs.py assets
 """
+import random
 import sys
 from pathlib import Path
 
-FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif"
-MONO = "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
-BG0, BG1 = "#0d1117", "#161b22"
-BORDER = "#30363d"
-TEXT, MUTED = "#e6edf3", "#8b949e"
-ACCENT = "#3ecf8e"
+from outline import draw, width
 
-W = 1000
-MARGIN = 48
-COLS = 6
-NODE_W = 118
-STEP = (W - 2 * MARGIN - NODE_W) / (COLS - 1)  # 154.8
+# Palette: the navy and blue of the CV, medallion colours for data layers.
+NAVY, PANEL, LINE = "#14213d", "#1b2c50", "#3a4f7c"
+PAPER, MIST = "#f2f5fa", "#b3c0d8"
+BLUE, GOLD, BRONZE, SILVER = "#6fa8f5", "#f2b441", "#d9935a", "#cbd5e6"
+# Readable on both GitHub themes, for headings that sit directly on the page.
+HEADING, BUTTON = "#3f7fd9", "#1f4e9e"
+
+W, M = 1000, 48
 
 
-def col_x(i: int) -> float:
-    return MARGIN + i * STEP
+def svg(w, h, title, body):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:g}" height="{h:g}" viewBox="0 0 {w:g} {h:g}" role="img">'
+            f"<title>{title}</title>\n{body}\n</svg>\n")
 
 
-def defs(extra: str = "") -> str:
-    return f"""<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="{BG0}"/><stop offset="100%" stop-color="{BG1}"/>
-  </linearGradient>
-  <radialGradient id="glow" cx="85%" cy="0%" r="60%">
-    <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.18"/>
-    <stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/>
-  </radialGradient>
-  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-    <circle cx="1.5" cy="1.5" r="1" fill="{DOT}" fill-opacity="0.05"/>
-  </pattern>
-  <linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="{MARGIN}" y1="0" x2="{W - MARGIN}" y2="0">
-    <stop offset="0%" stop-color="#58a6ff"/>
-    <stop offset="35%" stop-color="#cd7f32"/>
-    <stop offset="55%" stop-color="#c9d1d9"/>
-    <stop offset="75%" stop-color="#e3b341"/>
-    <stop offset="100%" stop-color="{ACCENT}"/>
-  </linearGradient>
-  {extra}
-</defs>"""
+def panel(h):
+    return f'<rect width="{W}" height="{h}" rx="12" fill="{NAVY}"/>'
 
 
-def frame(h: int) -> str:
-    return (
-        f'<rect width="{W}" height="{h}" rx="16" fill="url(#bg)"/>\n'
-        f'<rect width="{W}" height="{h}" rx="16" fill="url(#dots)"/>\n'
-        f'<rect width="{W}" height="{h}" rx="16" fill="url(#glow)"/>\n'
-        f'<rect x="0.75" y="0.75" width="{W-1.5}" height="{h-1.5}" rx="15.5" fill="none" stroke="{BORDER}" stroke-width="1.5"/>'
-    )
+def banner():
+    """The same 30 records three times: scattered, modelled into a table, charted."""
+    h, bars = 320, [4, 6, 5, 8, 7]
+    peak = bars.index(max(bars))
+    step, r = 19, 6
+    rng = random.Random(11)
+    dots = [(b, i) for b, n in enumerate(bars) for i in range(n)]
+    colour = lambda b: GOLD if b == peak else BLUE
+    base = 232
+    out = [panel(h),
+           draw(M, 104, "Jaideep Gupta", 62, PAPER, "display", 700),
+           draw(M, 146, "Tableau Developer, Analytics Engineer", 23, PAPER, "display", 600),
+           draw(M, 196, "Four years of BI. Now I also build the", 18, MIST),
+           draw(M, 221, "pipelines that feed the dashboards.", 18, MIST),
+           draw(M, 272, "Open to Tableau and analytics engineering roles", 16, GOLD, weight=600)]
+    placed = []
+    while len(placed) < len(dots):
+        p = (rng.uniform(530, 645), rng.uniform(base - 7 * step - 4, base))
+        if all((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 > 210 for q in placed):
+            placed.append(p)
+    rng.shuffle(placed)
+    for k, (b, i) in enumerate(dots):
+        spots = [placed[k], (700 + k % 5 * step, base - (5 - k // 5) * step), (846 + b * step * 1.25, base - i * step)]
+        out += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{colour(b)}"/>' for x, y in spots]
+    out.append(f'<path d="M836 {base + 13}H952" stroke="{LINE}" stroke-width="2"/>')
+    for x, label in ((588, "Raw"), (738, "Modelled"), (894, "Charted")):
+        out.append(draw(x, 272, label, 16, MIST, anchor="middle"))
+    return svg(W, h, "Jaideep Gupta, Tableau Developer and Analytics Engineer", "\n".join(out))
 
 
-def pipeline(y: float, nodes, h: int = 56, dots: int = 3, dur: float = 6.0, line_id: str = "p") -> str:
-    """A row of nodes on a shared line, with animated dots flowing left to right."""
-    cy = y + h / 2
-    x0, x1 = col_x(0) + 10, col_x(COLS - 1) + NODE_W - 10
-    out = [
-        f'<path id="{line_id}" d="M{x0},{cy} L{x1},{cy}" stroke="url(#flow)" stroke-width="2.5" stroke-dasharray="5 4" opacity="0.9" fill="none"/>'
-    ]
-    for k in range(dots):
-        begin = -k * dur / dots
-        out.append(
-            f'<circle r="4" fill="{ACCENT}"><animateMotion dur="{dur}s" begin="{begin:.2f}s" repeatCount="indefinite">'
-            f'<mpath href="#{line_id}" xlink:href="#{line_id}"/></animateMotion></circle>'
-        )
-    for i, (title, sub, color) in enumerate(nodes):
-        x = col_x(i)
-        out.append(
-            f'<rect x="{x:.1f}" y="{y}" width="{NODE_W}" height="{h}" rx="10" fill="{BG0}" stroke="{color}" stroke-width="1.5"/>'
-            f'<text x="{x + NODE_W/2:.1f}" y="{y + h/2 - 3:.1f}" font-family="{FONT}" font-size="14" font-weight="700" fill="{color}" text-anchor="middle">{title}</text>'
-            f'<text x="{x + NODE_W/2:.1f}" y="{y + h/2 + 15:.1f}" font-family="{FONT}" font-size="11" fill="{MUTED}" text-anchor="middle">{sub}</text>'
-        )
-    return "\n".join(out)
+def flow(y, nodes, h=62):
+    """A left-to-right pipeline: (title, detail, colour) per step."""
+    nw = 122
+    step = (W - 2 * M - nw) / (len(nodes) - 1)
+    out = []
+    for i, (title, sub, c) in enumerate(nodes):
+        x = M + i * step
+        if i:
+            out.append(f'<path d="M{x - step + nw + 5:.1f} {y + h/2}H{x - 9:.1f}m-6 -5l6 5l-6 5" fill="none" stroke="{MIST}" stroke-width="1.8"/>')
+        out.append(f'<rect x="{x:.1f}" y="{y}" width="{nw}" height="{h}" rx="4" fill="{PANEL}"/>'
+                   f'<rect x="{x:.1f}" y="{y}" width="{nw}" height="4" fill="{c}"/>'
+                   + draw(x + nw / 2, y + 30, title, 17, PAPER, "display", 600, "middle")
+                   + draw(x + nw / 2, y + 49, sub, 12.5, MIST, anchor="middle"))
+    return "".join(out)
 
 
-BLUE, BRONZE, SILVER, GOLD, PURPLE = "#58a6ff", "#cd7f32", "#c9d1d9", "#e3b341", "#bc8cff"
-DOT = "#ffffff"
+def atliq():
+    h = 340
+    batch = [("Azure SQL", "OLTP and CSV", BLUE), ("ADF", "metadata-driven", BLUE), ("Bronze", "ADLS Gen2", BRONZE),
+             ("Silver", "Spark MERGE", SILVER), ("Gold", "dbt star schema", GOLD), ("Power BI", "Microsoft Fabric", BLUE)]
+    stream = [("Producer", "order events", BLUE), ("Kafka", "topic", BLUE), ("Bronze", "stream ingest", BRONZE),
+              ("Silver", "dedup, watermark", SILVER), ("Gold", "aggregates", GOLD), ("Airflow", "runs the DAG", BLUE)]
+    body = [panel(h),
+            draw(M, 56, "Batch, every night", 20, PAPER, "display", 600), flow(76, batch),
+            draw(M, 192, "Streaming, in real time", 20, PAPER, "display", 600), flow(212, stream),
+            draw(M, 310, "13 dbt models and 18 tests, run by GitHub Actions on every pull request", 15, MIST)]
+    return svg(W, h, "AtliQ Commerce architecture", "\n".join(body))
 
 
-def banner() -> str:
-    h = 290
-    nodes = [
-        ("Sources", "Azure SQL · CSV", BLUE),
-        ("Ingest", "ADF · Kafka", PURPLE),
-        ("Bronze", "raw Delta", BRONZE),
-        ("Silver", "Databricks · Spark", SILVER),
-        ("Gold", "dbt · tested", GOLD),
-        ("Insight", "Tableau · Power BI", ACCENT),
-    ]
-    pill_text = "Open to Tableau Developer &amp; Analytics Engineer roles"
-    pill_w = 48 + int(len(pill_text.replace("&amp;", "&")) * 7.3)
-    pill_x = W - MARGIN - pill_w
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-labelledby="t d">
-<title id="t">Jaideep Gupta: Tableau Developer, Analytics &amp; Data Engineering</title>
-<desc id="d">Animated data pipeline from sources through ingestion, bronze, silver and gold layers to Tableau and Power BI dashboards.</desc>
-{defs()}
-{frame(h)}
-<text x="{MARGIN}" y="72" font-family="{FONT}" font-size="15" fill="{MUTED}">Hi, I'm</text>
-<text x="{MARGIN}" y="114" font-family="{FONT}" font-size="40" font-weight="800" fill="{TEXT}">Jaideep Gupta</text>
-<text x="{MARGIN}" y="146" font-family="{FONT}" font-size="19" font-weight="600" fill="{ACCENT}">Tableau Developer <tspan fill="{MUTED}">·</tspan> Analytics Engineering</text>
-<text x="{MARGIN}" y="174" font-family="{FONT}" font-size="14" fill="{MUTED}">4+ years of BI · now building the pipelines that feed the dashboards.</text>
-
-<rect x="{pill_x}" y="46" width="{pill_w}" height="32" rx="16" fill="{ACCENT}" fill-opacity="0.08" stroke="{ACCENT}" stroke-opacity="0.6"/>
-<circle cx="{pill_x + 20}" cy="62" r="4.5" fill="{ACCENT}"/>
-<circle cx="{pill_x + 20}" cy="62" r="4.5" fill="none" stroke="{ACCENT}">
-  <animate attributeName="r" values="4.5;10" dur="1.8s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.8;0" dur="1.8s" repeatCount="indefinite"/>
-</circle>
-<text x="{pill_x + 34}" y="67" font-family="{FONT}" font-size="13" font-weight="600" fill="{TEXT}">{pill_text}</text>
-
-{pipeline(204, nodes, line_id="bannerflow")}
-</svg>
-"""
-
-
-def stats() -> str:
-    h = 116
-    tiles = [
-        ("4+ yrs", "BI &amp; analytics"),
-        ("11", "client engagements"),
-        ("6+", "industries served"),
-        ("6", "Tableau Next POCs"),
-    ]
-    gap = 16
-    tw = (W - gap * (len(tiles) - 1)) / len(tiles)
-    out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-label="4+ years in BI and analytics; 11 client engagements; 6+ industries served; 6 Tableau Next POCs">',
-        defs(),
-    ]
-    for i, (big, label) in enumerate(tiles):
-        x = i * (tw + gap)
-        out.append(
-            f'<rect x="{x + 0.75:.1f}" y="0.75" width="{tw - 1.5:.1f}" height="{h - 1.5}" rx="14" fill="url(#bg)" stroke="{BORDER}" stroke-width="1.5"/>'
-            f'<rect x="{x + 24:.1f}" y="24" width="28" height="4" rx="2" fill="{ACCENT}"/>'
-            f'<text x="{x + 24:.1f}" y="68" font-family="{FONT}" font-size="30" font-weight="800" fill="{TEXT}">{big}</text>'
-            f'<text x="{x + 24:.1f}" y="94" font-family="{FONT}" font-size="13" fill="{MUTED}">{label}</text>'
-        )
-    out.append("</svg>")
-    return "\n".join(out)
-
-
-def atliq() -> str:
-    h = 400
-    batch = [
-        ("Azure SQL", "OLTP · CSV", BLUE),
-        ("ADF", "metadata-driven", PURPLE),
-        ("Bronze", "ADLS Gen2", BRONZE),
-        ("Silver", "Spark MERGE", SILVER),
-        ("Gold", "dbt star schema", GOLD),
-        ("Power BI", "Microsoft Fabric", ACCENT),
-    ]
-    stream = [
-        ("Producer", "order events", BLUE),
-        ("Kafka", "topic", PURPLE),
-        ("Bronze", "stream ingest", BRONZE),
-        ("Silver", "watermark · dedup", SILVER),
-        ("Gold", "streaming aggs", GOLD),
-        ("Airflow", "DAG ops", ACCENT),
-    ]
-    foot_y = 330
-    chips = ["GitHub Actions CI", "13 dbt models · 18 tests", "Unity Catalog", "idempotent re-runs", "revenue reconciliation"]
-    chip_out = []
-    cx = MARGIN
-    for c in chips:
-        w = 16 + len(c) * 7.1
-        chip_out.append(
-            f'<rect x="{cx:.1f}" y="{foot_y}" width="{w:.1f}" height="28" rx="14" fill="{BG0}" stroke="{BORDER}"/>'
-            f'<text x="{cx + w/2:.1f}" y="{foot_y + 18.5}" font-family="{FONT}" font-size="12" fill="{TEXT}" text-anchor="middle">{c}</text>'
-        )
-        cx += w + 10
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-labelledby="t d">
-<title id="t">AtliQ Commerce architecture</title>
-<desc id="d">Batch lane: Azure SQL to Azure Data Factory to Bronze on ADLS Gen2, Silver on Databricks, Gold in dbt, served in Power BI on Microsoft Fabric. Streaming lane: Kafka producer and topic to Structured Streaming bronze, silver and gold, operated by Airflow. CI with GitHub Actions gated on dbt tests.</desc>
-{defs()}
-{frame(h)}
-<text x="{MARGIN}" y="44" font-family="{FONT}" font-size="18" font-weight="700" fill="{TEXT}">AtliQ Commerce <tspan fill="{MUTED}" font-weight="400">· end-to-end data platform</tspan></text>
-
-<text x="{MARGIN}" y="88" font-family="{MONO}" font-size="12" font-weight="700" fill="{BLUE}">BATCH · nightly</text>
-{pipeline(100, batch, line_id="batch", dur=7)}
-
-<text x="{MARGIN}" y="208" font-family="{MONO}" font-size="12" font-weight="700" fill="{ACCENT}">STREAMING · real-time</text>
-{pipeline(220, stream, line_id="stream", dur=3.5, dots=4)}
-
-<line x1="{MARGIN}" y1="306" x2="{W - MARGIN}" y2="306" stroke="{BORDER}"/>
-{"".join(chip_out)}
-</svg>
-"""
-
-
-def healthcare() -> str:
+def healthcare():
     h = 562
-    nodes = [
-        ("10 CSVs", "hospital data", BLUE),
-        ("Bronze", "raw Delta", BRONZE),
-        ("Staging", "10 dbt views", SILVER),
-        ("Intermediate", "7 dbt tables", PURPLE),
-        ("Marts", "7 dbt tables", GOLD),
-        ("Tests", "20 dbt tests", ACCENT),
-    ]
+    nodes = [("10 CSVs", "hospital data", BLUE), ("Bronze", "raw Delta", BRONZE), ("Staging", "10 dbt views", SILVER),
+             ("Intermediate", "7 dbt tables", SILVER), ("Marts", "7 dbt tables", GOLD), ("Tests", "20 dbt tests", BLUE)]
 
-    def box(x, y, w, title, sub, color):
-        return (
-            f'<rect x="{x}" y="{y}" width="{w}" height="62" rx="10" fill="{BG0}" stroke="{color}" stroke-width="1.5"/>'
-            f'<text x="{x + w/2}" y="{y + 27}" font-family="{MONO}" font-size="15" font-weight="700" fill="{color}" text-anchor="middle">{title}</text>'
-            f'<text x="{x + w/2}" y="{y + 47}" font-family="{FONT}" font-size="12" fill="{MUTED}" text-anchor="middle">{sub}</text>'
-        )
+    def box(x, y, w, title, sub, c):
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="66" rx="4" fill="{PANEL}"/><rect x="{x}" y="{y}" width="4" height="66" fill="{c}"/>'
+                + draw(x + 20, y + 30, title, 19, PAPER, "text", 600) + draw(x + 20, y + 51, sub, 14, MIST))
 
-    dims = [
-        (48, 306, "dim_patient"), (48, 386, "dim_doctor"), (48, 466, "dim_department"),
-        (752, 386, "dim_date"), (752, 466, "dim_insurance"),
-    ]
-    links = "".join(
-        f'<line x1="{x + 200 if x < 400 else x}" y1="{y + 31}" x2="{380 if x < 400 else 620}" y2="{497 if n == "dim_insurance" else 417}" stroke="{BORDER}" stroke-width="2"/>'
-        for x, y, n in dims
-    )
-    stars = "".join(box(x, y, 200, n, "dimension", BLUE) for x, y, n in dims)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-labelledby="t d">
-<title id="t">Healthcare Data Platform architecture</title>
-<desc id="d">Ten hospital CSVs load to Bronze on Databricks, then dbt staging, intermediate and mart layers build a star schema: fact_encounter joins patient, doctor, department and date; fact_billing joins insurance.</desc>
-{defs()}
-{frame(h)}
-<text x="{MARGIN}" y="56" font-family="{FONT}" font-size="24" font-weight="700" fill="{TEXT}">Healthcare Data Platform <tspan fill="{MUTED}" font-weight="400">· Databricks + dbt</tspan></text>
-{pipeline(100, nodes, h=66, line_id="health", dur=7)}
-<text x="{MARGIN}" y="250" font-family="{FONT}" font-size="18" font-weight="700" fill="{TEXT}">Gold star schema</text>
-{links}
-{stars}
-{box(380, 386, 240, "fact_encounter", "one row per encounter", GOLD)}
-{box(380, 466, 240, "fact_billing", "one row per bill", GOLD)}
-</svg>
-"""
+    dims = [(48, 296, "dim_patient", 419), (48, 386, "dim_doctor", 419), (48, 476, "dim_department", 419),
+            (752, 386, "dim_date", 419), (752, 476, "dim_insurance", 509)]
+    links = "".join(f'<path d="M{x + 200 if x < 400 else x} {y + 33}L{380 if x < 400 else 620} {t}" stroke="{LINE}" stroke-width="2"/>' for x, y, _, t in dims)
+    body = [panel(h), draw(M, 62, "Healthcare Data Platform", 30, PAPER, "display", 700), flow(96, nodes, 66),
+            draw(M, 256, "Gold star schema", 24, PAPER, "display", 600), links,
+            *(box(x, y, 200, n, "dimension", BLUE) for x, y, n, _ in dims),
+            box(380, 386, 240, "fact_encounter", "one row per encounter", GOLD),
+            box(380, 476, 240, "fact_billing", "one row per bill", GOLD)]
+    return svg(W, h, "Healthcare Data Platform architecture", "\n".join(body))
+
+
+def heading(text, size):
+    w = width(text, "display", 700, size)
+    return svg(round(w + 2), round(size * 1.3), text, draw(0, size * 0.98, text, size, HEADING, "display", 700))
+
+
+def button(text, solid):
+    w = round(width(text, "text", 600, 15) + 28)
+    box = (f'<rect width="{w}" height="34" rx="5" fill="{BUTTON}"/>' if solid else
+           f'<rect x="1" y="1" width="{w - 2}" height="32" rx="4" fill="none" stroke="{HEADING}" stroke-width="1.6"/>')
+    return svg(w, 34, text, box + draw(w / 2, 22.3, text, 15, PAPER if solid else HEADING, "text", 600, "middle"))
+
+
+SECTIONS = ["About me", "Key skills", "My projects", "My experience", "Certificates and education", "Let's connect"]
+CATEGORIES = ["Data engineering", "Tableau", "Power BI", "Python", "More projects", "Currently learning"]
+SOLID = ["Email", "LinkedIn", "Live dashboard", "Live demo", "Live app"]
+OUTLINE = ["Tableau Public", "Codebasics", "YouTube", "Code"]
+
+
+def slug(text):
+    return text.lower().replace("'", "").replace(" ", "-")
 
 
 if __name__ == "__main__":
     out = Path(sys.argv[1])
-    out.mkdir(parents=True, exist_ok=True)
-    for name, fn in (("profile-banner", banner), ("stats", stats), ("atliq-architecture", atliq),
-                     ("healthcare-architecture", healthcare)):
-        (out / f"{name}.svg").write_text(fn(), encoding="utf-8")
-    print("wrote", sorted(p.name for p in out.iterdir()))
+    ui = out / "ui"
+    ui.mkdir(parents=True, exist_ok=True)
+    files = {out / "profile-banner.svg": banner(), out / "atliq-architecture.svg": atliq(),
+             out / "healthcare-architecture.svg": healthcare()}
+    files |= {ui / f"h-{slug(t)}.svg": heading(t, 30) for t in SECTIONS}
+    files |= {ui / f"h-{slug(t)}.svg": heading(t, 23) for t in CATEGORIES}
+    files |= {ui / f"b-{slug(t)}.svg": button(t, t in SOLID) for t in SOLID + OUTLINE}
+    for path, content in files.items():
+        path.write_text(content, encoding="utf-8")
+    print(f"wrote {len(files)} files")
